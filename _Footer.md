@@ -8,6 +8,8 @@
 | **Heads**                 | Typically 96 attention heads                                                                      |
 | **Hidden Size**           | Around 12288 dimensions                                                                           |
 | **Number of Parameters**  | Estimated to be in the hundreds of billions (exact number not publicly disclosed)                 |
+| **Input Embeddings**      | Learnable embeddings that convert input tokens to dense vectors before processing                 |
+| **Embedding Process**     | Tokenization using BPE or similar, embedding lookup, learnable positional encoding, combined embeddings |
 | **Positional Encoding**   | Learnable positional embeddings added to input embeddings to retain order information             |
 | **Dropout Rate**          | Typically around 0.1 to 0.3, applied to attention and feed-forward layers to prevent overfitting  |
 | **Weight Initialization** | Xavier initialization (Glorot initialization) for maintaining the variance of activations         |
@@ -47,3 +49,4 @@
 | **API Integration**       | Available through APIs for easy integration into applications                                     |
 | **Use Cases**             | Broad range including chatbots, text completion, translation, summarization, and more             |
 | **Community and Support** | Extensive community support and continuous updates from research communities                      |
+
