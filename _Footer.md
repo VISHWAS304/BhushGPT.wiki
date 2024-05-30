@@ -1,3 +1,5 @@
+### Here is the combined and comprehensive table of GPT-4 technical and mathematical details:
+
 | **Aspect**                | **Details**                                                                                       |
 |---------------------------|---------------------------------------------------------------------------------------------------|
 | **Model Type**            | Transformer-based Language Model                                                                  |
