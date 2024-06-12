@@ -1,3 +1,8 @@
+https://medium.com/@georgeanil/visualizing-size-of-large-language-models-ec576caa5557
+
+
+
+
 | Model         | Parameters         |
 |---------------|--------------------|
 | GPT-1         | 117 million        |
