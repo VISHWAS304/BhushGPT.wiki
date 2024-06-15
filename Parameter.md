@@ -54,7 +54,7 @@ For each of the 96 layers:
 1. **Attention Parameters:**
    - **Query, Key, Value Matrices:** Each of these has a size of \( D \times D \).
    - **Output Projection Matrix:** Size \( D \times D \).
-   - Total per layer: \( 3 \times (D \times D) + (D \times D) = 4D^2 \)
+   - Total per layer: \( 3 \times (D \times D) + (D \times D) = 4 \times D^2 \)
 
 2. **Feedforward Network Parameters:**
    - **First Linear Layer:** Size \( D \times 4D \) (expands the dimensions by a factor of 4).
@@ -62,7 +62,7 @@ For each of the 96 layers:
    - Total per layer: \( (D \times 4D) + (4D \times D) = 8D^2 \)
 
 3. **Layer Normalization and Biases:**
-   - Typically, there are two layer normalization layers per transformer block, each with \( 2D \) parameters (weights and biases).
+   - Typically, there are two layer normalization layers per transformer block, each with \( 2 \times D \) parameters (weights and biases).
    - Total per layer: \( 4D \)
 
 Combining all parameters for each layer:
@@ -83,24 +83,24 @@ Combining all parameters for each layer:
 
 Plugging in the values (example values for illustration):
 
-- Vocabulary size \( V \approx 50{,}000 \)
-- Hidden size \( D = 12{,}288 \)
-- Sequence length \( L = 1{,}024 \)
+- Vocabulary size \( V \approx 50,000 \)
+- Hidden size \( D = 12,288 \)
+- Sequence length \( L = 1,024 \)
 - Number of layers \( n = 96 \)
 
-\[ \text{Total Parameters} = (50{,}000 \times 12{,}288) + (1{,}024 \times 12{,}288) + 96 \times (12 \times 12{,}288^2 + 4 \times 12{,}288) \]
+\[ \text{Total Parameters} = (50,000 \times 12,288) + (1,024 \times 12,288) + 96 \times (12 \times 12,288^2 + 4 \times 12,288) \]
 
 Calculating the major components:
 
-1. **Token Embeddings:** \( 50{,}000 \times 12{,}288 = 614{,}400{,}000 \)
-2. **Positional Embeddings:** \( 1{,}024 \times 12{,}288 = 12{,}582{,}912 \)
+1. **Token Embeddings:** \( 50,000 \times 12,288 = 614,400,000 \)
+2. **Positional Embeddings:** \( 1,024 \times 12,288 = 12,582,912 \)
 3. **Transformer Block Parameters:**
    \[
-   96 \times (12 \times 12{,}288^2 + 4 \times 12{,}288) \approx 96 \times (1{,}809{,}326{,}080 + 49{,}152) \approx 96 \times 1{,}809{,}375{,}232 = 173{,}700{,}822{,}272
+   96 \times (12 \times 12,288^2 + 4 \times 12,288) \approx 96 \times (1,809,326,080 + 49,152) \approx 96 \times 1,809,375,232 = 173,700,822,272
    \]
 
 Summing these:
 
-\[ \text{Total Parameters} \approx 614{,}400{,}000 + 12{,}582{,}912 + 173{,}700{,}822{,}272 \approx 174{,}327{,}805{,}184 \]
+\[ \text{Total Parameters} \approx 614,400,000 + 12,582,912 + 173,700,822,272 \approx 174,327,805,184 \]
 
-This aligns closely with the total parameter count of 175 billion for GPT-3. The minor discrepancies are due to rounding and approximation.
+This aligns closely with the total parameter count of 175 billion for GPT-3. The
