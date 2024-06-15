@@ -26,7 +26,7 @@ https://medium.com/@georgeanil/visualizing-size-of-large-language-models-ec576ca
 # 1. Maximum sequence length (context)
 https://medium.com/@cerebras/context-is-everything-why-maximum-sequence-length-matters-for-ai-fa1f4c81009f
 
-# GPT-3 Parameter Calculation
+# 2. GPT-3 Parameter Calculation
 GPT-3 is a Transformer-based language model with the following architecture and parameters:
 
 - **Layers:** Typically 96 layers, depending on the variant
