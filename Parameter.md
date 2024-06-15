@@ -23,7 +23,6 @@ https://medium.com/@georgeanil/visualizing-size-of-large-language-models-ec576ca
 | T5-XXL        | 11 billion         |
 | Codex-12B     | 28.8 billion       |
 
-## Parameter caluculation example
 # GPT-3 Parameter Calculation
 
 GPT-3 is a Transformer-based language model with the following architecture and parameters:
@@ -35,9 +34,9 @@ GPT-3 is a Transformer-based language model with the following architecture and 
 - **Hidden Size:** Around 12,288 dimensions
 - **Total Parameters:** 175 billion (175,000,000,000)
 
-## Components of Parameter Calculation
+### Components of Parameter Calculation
 
-### Embedding Parameters
+#### Embedding Parameters
 
 1. **Token Embeddings:**
    - Size: \( V \times D \)
@@ -47,7 +46,7 @@ GPT-3 is a Transformer-based language model with the following architecture and 
    - Size: \( L \times D \)
    - Where \( L \) is the maximum sequence length (e.g., 1,024) and \( D \) is the hidden size.
 
-### Transformer Block Parameters
+#### Transformer Block Parameters
 
 For each of the 96 layers:
 
@@ -68,7 +67,7 @@ For each of the 96 layers:
 Combining all parameters for each layer:
 - Total per layer: \( 4D^2 + 8D^2 + 4D = 12D^2 + 4D \)
 
-### Total Parameters Calculation
+#### Total Parameters Calculation
 
 1. **Embedding Parameters:**
    - Token Embeddings: \( V \times D \)
@@ -77,7 +76,7 @@ Combining all parameters for each layer:
 2. **Transformer Block Parameters:**
    - For 96 layers: \( 96 \times (12D^2 + 4D) \)
 
-### Putting it all together:
+#### Putting it all together:
 
 \[ \text{Total Parameters} = (V \times D) + (L \times D) + 96 \times (12D^2 + 4D) \]
 
