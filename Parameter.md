@@ -25,369 +25,83 @@ https://medium.com/@georgeanil/visualizing-size-of-large-language-models-ec576ca
 
 # GPT-3 Parameter Calculation
 
-GPT-3 Parameter Calculation
-Model Overview
-Model Type: Transformer-based Language Model
-Architecture: Decoder-only Transformer
-Layers: Typically 96 layers
-Heads: Typically 96 attention heads
-Hidden Size: Around 12,288 dimensions
-Total Parameters: 175 billion (175,000,000,000)
-Components of Parameter Calculation
-Embedding Parameters
-Token Embeddings:
+# GPT-3 Parameter Calculation
 
-Size: 
-𝑉
-×
-𝐷
-V×D where 
-𝑉
-V is the vocabulary size and 
-𝐷
-D is the hidden size.
-Positional Embeddings:
+GPT-3 is a Transformer-based language model with the following architecture and parameters:
 
-Size: 
-𝐿
-×
-𝐷
-L×D where 
-𝐿
-L is the maximum sequence length and 
-𝐷
-D is the hidden size.
-Transformer Block Parameters
+- **Model Type:** Transformer-based Language Model
+- **Architecture:** Decoder-only Transformer
+- **Layers:** Typically 96 layers, depending on the variant
+- **Heads:** Typically 96 attention heads
+- **Hidden Size:** Around 12,288 dimensions
+- **Total Parameters:** 175 billion (175,000,000,000)
+
+## Components of Parameter Calculation
+
+### Embedding Parameters
+
+1. **Token Embeddings:**
+   - Size: \( V \times D \)
+   - Where \( V \) is the vocabulary size (e.g., 50,000) and \( D \) is the hidden size (e.g., 12,288).
+
+2. **Positional Embeddings:**
+   - Size: \( L \times D \)
+   - Where \( L \) is the maximum sequence length (e.g., 1,024) and \( D \) is the hidden size.
+
+### Transformer Block Parameters
+
 For each of the 96 layers:
 
-Attention Parameters:
+1. **Attention Parameters:**
+   - **Query, Key, Value Matrices:** Each of these has a size of \( D \times D \).
+   - **Output Projection Matrix:** Size \( D \times D \).
+   - Total per layer: \( 3 \times (D \times D) + (D \times D) = 4 \times D^2 \)
 
-Query, Key, Value Matrices: Size 
-𝐷
-×
-𝐷
-D×D
-Output Projection Matrix: Size 
-𝐷
-×
-𝐷
-D×D
-Total per layer: 
-4
-×
-𝐷
-2
-4×D 
-2
- 
-Feedforward Network Parameters:
+2. **Feedforward Network Parameters:**
+   - **First Linear Layer:** Size \( D \times 4D \) (expands the dimensions by a factor of 4).
+   - **Second Linear Layer:** Size \( 4D \times D \) (reduces back to original dimensions).
+   - Total per layer: \( (D \times 4D) + (4D \times D) = 8D^2 \)
 
-First Linear Layer: Size 
-𝐷
-×
-4
-𝐷
-D×4D
-Second Linear Layer: Size 
-4
-𝐷
-×
-𝐷
-4D×D
-Total per layer: 
-8
-𝐷
-2
-8D 
-2
- 
-Layer Normalization and Biases:
+3. **Layer Normalization and Biases:**
+   - Typically, there are two layer normalization layers per transformer block, each with \( 2 \times D \) parameters (weights and biases).
+   - Total per layer: \( 4D \)
 
-Total per layer: 
-4
-𝐷
-4D
-Total Parameters Calculation
-Embedding Parameters:
+Combining all parameters for each layer:
+- Total per layer: \( 4D^2 + 8D^2 + 4D = 12D^2 + 4D \)
 
-Token Embeddings: 
-𝑉
-×
-𝐷
-V×D
-Positional Embeddings: 
-𝐿
-×
-𝐷
-L×D
-Transformer Block Parameters:
+### Total Parameters Calculation
 
-For 96 layers: 
-96
-×
-(
-12
-𝐷
-2
-+
-4
-𝐷
-)
-96×(12D 
-2
- +4D)
-Total Parameters
-Total Parameters
-=
-(
-𝑉
-×
-𝐷
-)
-+
-(
-𝐿
-×
-𝐷
-)
-+
-96
-×
-(
-12
-𝐷
-2
-+
-4
-𝐷
-)
-Total Parameters=(V×D)+(L×D)+96×(12D 
-2
- +4D)
-Substituting example values:
+1. **Embedding Parameters:**
+   - Token Embeddings: \( V \times D \)
+   - Positional Embeddings: \( L \times D \)
 
-Vocabulary size 
-𝑉
-≈
-50
-,
-000
-V≈50,000
-Hidden size 
-𝐷
-=
-12
-,
-288
-D=12,288
-Sequence length 
-𝐿
-=
-1
-,
-024
-L=1,024
-Number of layers 
-𝑛
-=
-96
-n=96
-Total Parameters
-≈
-174
-,
-327
-,
-805
-,
-184
-Total Parameters≈174,327,805,184
-This calculation closely aligns with the total parameter count of 175 billion for GPT-3.
+2. **Transformer Block Parameters:**
+   - For 96 layers: \( 96 \times (12D^2 + 4D) \)
 
+### Putting it all together:
 
+\[ \text{Total Parameters} = (V \times D) + (L \times D) + 96 \times (12D^2 + 4D) \]
 
+Plugging in the values (example values for illustration):
 
+- Vocabulary size \( V \approx 50,000 \)
+- Hidden size \( D = 12,288 \)
+- Sequence length \( L = 1,024 \)
+- Number of layers \( n = 96 \)
 
-markdown format
+\[ \text{Total Parameters} = (50,000 \times 12,288) + (1,024 \times 12,288) + 96 \times (12 \times 12,288^2 + 4 \times 12,288) \]
 
-ChatGPT
-Here's the information in markdown format:
+Calculating the major components:
 
-GPT-3 Parameter Calculation
-Model Overview
-Model Type: Transformer-based Language Model
-Architecture: Decoder-only Transformer
-Layers: Typically 96 layers
-Heads: Typically 96 attention heads
-Hidden Size: Around 12,288 dimensions
-Total Parameters: 175 billion (175,000,000,000)
-Components of Parameter Calculation
-Embedding Parameters
-Token Embeddings:
+1. **Token Embeddings:** \( 50,000 \times 12,288 = 614,400,000 \)
+2. **Positional Embeddings:** \( 1,024 \times 12,288 = 12,582,912 \)
+3. **Transformer Block Parameters:**
+   \[
+   96 \times (12 \times 12,288^2 + 4 \times 12,288) \approx 96 \times (1,809,326,080 + 49,152) \approx 96 \times 1,809,375,232 = 173,700,822,272
+   \]
 
-Size: 
-𝑉
-×
-𝐷
-V×D, where 
-𝑉
-V is the vocabulary size and 
-𝐷
-D is the hidden size.
-Positional Embeddings:
+Summing these:
 
-Size: 
-𝐿
-×
-𝐷
-L×D, where 
-𝐿
-L is the maximum sequence length and 
-𝐷
-D is the hidden size.
-Transformer Block Parameters
-For each of the 96 layers:
+\[ \text{Total Parameters} \approx 614,400,000 + 12,582,912 + 173,700,822,272 \approx 174,327,805,184 \]
 
-Attention Parameters:
-
-Query, Key, Value Matrices: Size 
-𝐷
-×
-𝐷
-D×D
-Output Projection Matrix: Size 
-𝐷
-×
-𝐷
-D×D
-Total per layer: 
-4
-×
-𝐷
-2
-4×D 
-2
- 
-Feedforward Network Parameters:
-
-First Linear Layer: Size 
-𝐷
-×
-4
-𝐷
-D×4D
-Second Linear Layer: Size 
-4
-𝐷
-×
-𝐷
-4D×D
-Total per layer: 
-8
-𝐷
-2
-8D 
-2
- 
-Layer Normalization and Biases:
-
-Total per layer: 
-4
-𝐷
-4D
-Total Parameters Calculation
-Embedding Parameters:
-
-Token Embeddings: 
-𝑉
-×
-𝐷
-V×D
-Positional Embeddings: 
-𝐿
-×
-𝐷
-L×D
-Transformer Block Parameters:
-
-For 96 layers: 
-96
-×
-(
-12
-𝐷
-2
-+
-4
-𝐷
-)
-96×(12D 
-2
- +4D)
-Total Parameters
-Total Parameters
-=
-(
-𝑉
-×
-𝐷
-)
-+
-(
-𝐿
-×
-𝐷
-)
-+
-96
-×
-(
-12
-𝐷
-2
-+
-4
-𝐷
-)
-Total Parameters=(V×D)+(L×D)+96×(12D 
-2
- +4D)
-Substituting example values:
-
-Vocabulary size 
-𝑉
-≈
-50
-,
-000
-V≈50,000
-Hidden size 
-𝐷
-=
-12
-,
-288
-D=12,288
-Sequence length 
-𝐿
-=
-1
-,
-024
-L=1,024
-Number of layers 
-𝑛
-=
-96
-n=96
-Total Parameters
-≈
-174
-,
-327
-,
-805
-,
-184
-Total Parameters≈174,327,805,184
-This calculation closely aligns with the total parameter count of 175 billion for GPT-3.
+This aligns closely with the total parameter count of 175 billion for GPT-3. The
